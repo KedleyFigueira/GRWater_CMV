@@ -1,0 +1,413 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+
+.w{font-family:'Inter',sans-serif;color:var(--color-text-primary);padding:4px 0 16px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#003f8a,#005ec9);border-radius:14px;padding:20px 24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero h1{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px}
+.hero p{font-size:11px;color:rgba(255,255,255,.5)}
+.hero-badge{font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 10px;color:#90e0ef;white-space:nowrap}
+
+/* CONTROLS */
+.controls{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:12px;padding:18px;margin-bottom:14px}
+.ctrl-title{font-size:11px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ctrl-item{}
+.ctrl-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.ctrl-label span{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--color-text-primary);font-size:12px}
+input[type=range]{width:100%;accent-color:#003f8a;height:4px;border-radius:99px;outline:none;cursor:pointer}
+.ctrl-minmax{display:flex;justify-content:space-between;font-size:9px;color:var(--color-text-tertiary);margin-top:3px;font-family:'JetBrains Mono',monospace}
+
+/* ALERT BANNER */
+.alert-banner{border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:10px;border:1px solid}
+.alert-banner.green{background:#dcfce7;border-color:#86efac;color:#15803d}
+.alert-banner.yellow{background:#fef9c3;border-color:#fde047;color:#854d0e}
+.alert-banner.red{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+@media(prefers-color-scheme:dark){
+  .alert-banner.green{background:rgba(21,128,61,.15);border-color:rgba(134,239,172,.3);color:#4ade80}
+  .alert-banner.yellow{background:rgba(161,98,7,.15);border-color:rgba(253,224,71,.3);color:#fbbf24}
+  .alert-banner.red{background:rgba(185,28,28,.15);border-color:rgba(252,165,165,.3);color:#f87171}
+}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;padding:13px;border-top:3px solid}
+.kpi-label{font-size:10px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.kpi-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--color-text-primary);line-height:1}
+.kpi-delta{font-size:11px;margin-top:4px;font-weight:500}
+.kpi-delta.up{color:#16a34a}.kpi-delta.dn{color:#dc2626}.kpi-delta.wn{color:#d97706}.kpi-delta.nt{color:var(--color-text-tertiary)}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+
+/* CARD */
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px}
+.ct{font-size:11px;font-weight:600;color:var(--color-text-primary);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.ct span{font-weight:400;font-size:10px;color:var(--color-text-secondary)}
+.sub{font-size:10px;color:var(--color-text-tertiary);margin-bottom:12px}
+.ch{position:relative;width:100%}
+.ch180{height:180px}.ch160{height:160px}.ch140{height:140px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;padding:0 8px 8px;text-align:right;border-bottom:.5px solid var(--color-border-secondary)}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:7px 8px;border-bottom:.5px solid var(--color-border-tertiary);font-size:11px;text-align:right;font-family:'JetBrains Mono',monospace}
+.tbl td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:500;color:var(--color-text-primary)}
+.tbl tr:last-child td{border:none;font-weight:600}
+.tbl td.up{color:#16a34a}.tbl td.dn{color:#dc2626}.tbl td.wn{color:#d97706}
+.tbl tr.total td{background:rgba(0,63,138,.07);color:#003f8a!important;font-weight:700}
+
+/* LG */
+.lg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.lg-i{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)}
+.lg-sq{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+
+/* RECOMMENDATION */
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rec{padding:10px 12px;border-radius:8px;font-size:11px;border-left:3px solid;line-height:1.5;color:var(--color-text-secondary)}
+</style>
+
+<div class="w">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <h1>💧 GR Water Solutions — Calculadora de CMV & Câmbio</h1>
+      <p>Simulação em tempo real do impacto cambial nos custos de insumos químicos importados</p>
+    </div>
+    <div class="hero-badge" id="badge-date"></div>
+  </div>
+
+  <!-- CONTROLES -->
+  <div class="controls">
+    <div class="ctrl-title">⚙️ Parâmetros do cenário — ajuste os sliders</div>
+    <div class="ctrl-grid">
+      <div class="ctrl-item">
+        <div class="ctrl-label">Taxa USD/BRL <span id="lbl-usd">R$ 5,80</span></div>
+        <input type="range" id="sl-usd" min="4.50" max="7.50" step="0.05" value="5.80" oninput="calc()">
+        <div class="ctrl-minmax"><span>R$4,50</span><span>R$7,50</span></div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-label">Receita líquida mensal <span id="lbl-rec">R$2.000k</span></div>
+        <input type="range" id="sl-rec" min="500" max="8000" step="100" value="2000" oninput="calc()">
+        <div class="ctrl-minmax"><span>R$500k</span><span>R$8.000k</span></div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-label">% insumos em USD <span id="lbl-pct">60%</span></div>
+        <input type="range" id="sl-pct" min="20" max="90" step="5" value="60" oninput="calc()">
+        <div class="ctrl-minmax"><span>20%</span><span>90%</span></div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-label">CMV total base <span id="lbl-cmv">57%</span></div>
+        <input type="range" id="sl-cmv" min="40" max="75" step="1" value="57" oninput="calc()">
+        <div class="ctrl-minmax"><span>40%</span><span>75%</span></div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-label">USD base orçado <span id="lbl-usdbase">R$ 5,20</span></div>
+        <input type="range" id="sl-usdbase" min="4.00" max="6.50" step="0.05" value="5.20" oninput="calc()">
+        <div class="ctrl-minmax"><span>R$4,00</span><span>R$6,50</span></div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-label">Margem bruta alvo <span id="lbl-mg">43%</span></div>
+        <input type="range" id="sl-mg" min="25" max="60" step="1" value="43" oninput="calc()">
+        <div class="ctrl-minmax"><span>25%</span><span>60%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert-banner" id="alert-box">
+    <span id="alert-icon">✅</span>
+    <span id="alert-msg">Cenário dentro da meta de margem.</span>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi" style="border-top-color:#003f8a">
+      <div class="kpi-label">CMV atual (R$k)</div>
+      <div class="kpi-val" id="kv-cmv">—</div>
+      <div class="kpi-delta" id="kd-cmv">—</div>
+    </div>
+    <div class="kpi" style="border-top-color:#00b4d8">
+      <div class="kpi-label">Impacto cambial (R$k)</div>
+      <div class="kpi-val" id="kv-imp">—</div>
+      <div class="kpi-delta" id="kd-imp">—</div>
+    </div>
+    <div class="kpi" style="border-top-color:#0a9e60">
+      <div class="kpi-label">Margem bruta real</div>
+      <div class="kpi-val" id="kv-mg">—</div>
+      <div class="kpi-delta" id="kd-mg">—</div>
+    </div>
+    <div class="kpi" style="border-top-color:#d97706">
+      <div class="kpi-label">Breakeven USD</div>
+      <div class="kpi-val" id="kv-be">—</div>
+      <div class="kpi-delta" id="kd-be">—</div>
+    </div>
+  </div>
+
+  <!-- TABELA DETALHADA -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="ct">Breakdown do CMV por insumo <span>comparativo orçado vs. realizado · R$ mil/mês</span></div>
+    <div class="sub">Parceiros: Dow · Unipar · Mosaic · Olin · Katrium · Eurochem — variação pelo câmbio USD/BRL</div>
+    <table class="tbl" id="tbl-cmv">
+      <thead>
+        <tr>
+          <th>Insumo químico</th>
+          <th>Fornecedor</th>
+          <th>% CMV</th>
+          <th>Orçado (R$k)</th>
+          <th>Realizado (R$k)</th>
+          <th>Desvio (R$k)</th>
+          <th>Desvio %</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-body"></tbody>
+    </table>
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Sensibilidade margem × câmbio <span>curva de impacto</span></div>
+      <div class="sub">Como a margem bruta se comporta em diferentes cenários de dólar</div>
+      <div class="ch ch180"><canvas id="sensChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ct">Composição CMV <span>orçado vs. realizado · %</span></div>
+      <div class="sub">Deslocamento dos insumos USD com variação cambial</div>
+      <div class="lg">
+        <div class="lg-i"><div class="lg-sq" style="background:#003f8a"></div>Orçado</div>
+        <div class="lg-i"><div class="lg-sq" style="background:#00b4d8"></div>Realizado</div>
+      </div>
+      <div class="ch ch180"><canvas id="compChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">DRE de sensibilidade — 5 cenários cambiais <span>R$ mil · impacto na margem</span></div>
+    <div class="sub">Análise de cenários: pessimista · conservador · base · otimista · melhor caso</div>
+    <div class="ch ch160"><canvas id="scenChart"></canvas></div>
+  </div>
+
+  <!-- RECOMENDAÇÕES -->
+  <div class="card" style="margin-top:12px">
+    <div class="ct">💡 Recomendações da Controladoria <span>baseadas no cenário atual</span></div>
+    <div class="rec-grid" id="rec-grid"></div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+document.getElementById('badge-date').textContent = new Date().toLocaleString('pt-BR');
+
+const DARK  = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const GRID  = DARK ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)';
+const TICK  = DARK ? '#64748b' : '#8fa8c0';
+const BLU   = 'rgba(0,63,138,0.80)';
+const CYA   = 'rgba(0,180,216,0.75)';
+const GRN   = 'rgba(10,158,96,0.75)';
+const RED   = 'rgba(220,38,38,0.72)';
+const AMB   = 'rgba(217,119,6,0.72)';
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size   = 10;
+Chart.defaults.color       = TICK;
+
+// Insumos base (% do CMV total, fornecedor, USD-linked)
+const INSUMOS = [
+  { nome:'Cloro / hipoclorito',  forn:'Unipar / Olin', pct:28, usd:true  },
+  { nome:'Polímeros floculantes', forn:'Dow Chemical',  pct:22, usd:true  },
+  { nome:'Carvão ativado',        forn:'Eurochem',      pct:14, usd:true  },
+  { nome:'Sulfato de alumínio',   forn:'Mosaic',        pct:12, usd:true  },
+  { nome:'Ácidos / bases',        forn:'Katrium',       pct:10, usd:true  },
+  { nome:'Embalagem',             forn:'Local',         pct:8,  usd:false },
+  { nome:'MO direta',             forn:'—',             pct:6,  usd:false },
+];
+
+let sensChart, compChart, scenChart;
+
+function fmt(v){ return v >= 1000 ? (v/1000).toFixed(1)+'M' : v.toFixed(1)+'k'; }
+function fmtR(v){ return 'R$'+v.toFixed(1)+'k'; }
+function pct(v){ return v.toFixed(1)+'%'; }
+
+function calc() {
+  const usd     = parseFloat(document.getElementById('sl-usd').value);
+  const rec     = parseFloat(document.getElementById('sl-rec').value);
+  const pctUSD  = parseFloat(document.getElementById('sl-pct').value) / 100;
+  const cmvPct  = parseFloat(document.getElementById('sl-cmv').value) / 100;
+  const usdBase = parseFloat(document.getElementById('sl-usdbase').value);
+  const mgAlvo  = parseFloat(document.getElementById('sl-mg').value) / 100;
+
+  // Labels
+  document.getElementById('lbl-usd').textContent     = 'R$ '+usd.toFixed(2);
+  document.getElementById('lbl-rec').textContent     = 'R$'+rec.toFixed(0)+'k';
+  document.getElementById('lbl-pct').textContent     = (pctUSD*100).toFixed(0)+'%';
+  document.getElementById('lbl-cmv').textContent     = (cmvPct*100).toFixed(0)+'%';
+  document.getElementById('lbl-usdbase').textContent = 'R$ '+usdBase.toFixed(2);
+  document.getElementById('lbl-mg').textContent      = (mgAlvo*100).toFixed(0)+'%';
+
+  // CMV base (orçado) e real (com câmbio atual)
+  const cambioRatio = usd / usdBase;
+  const cmvBase     = rec * cmvPct;
+  const cmvReal     = cmvBase * (1 - pctUSD) + cmvBase * pctUSD * cambioRatio;
+  const impacto     = cmvReal - cmvBase;
+  const mgReal      = (rec - cmvReal) / rec;
+  const mgBase      = 1 - cmvPct;
+
+  // Breakeven USD: quando mgReal == mgAlvo
+  // rec*(1-mgAlvo) = cmvBase*(1-pctUSD) + cmvBase*pctUSD*(be/usdBase)
+  // solve for be:
+  const cmvAlvo = rec * (1 - mgAlvo);
+  const beNum   = cmvAlvo - cmvBase*(1-pctUSD);
+  const beDen   = cmvBase * pctUSD;
+  const beUSD   = beDen > 0 ? (beNum / beDen) * usdBase : null;
+
+  // KPIs
+  document.getElementById('kv-cmv').textContent = 'R$'+cmvReal.toFixed(0)+'k';
+  const cmvDelta = ((cmvReal - cmvBase)/cmvBase*100);
+  document.getElementById('kd-cmv').textContent = (cmvDelta>=0?'▲ +':' ▼ ')+Math.abs(cmvDelta).toFixed(1)+'% vs. orçado';
+  document.getElementById('kd-cmv').className   = 'kpi-delta '+(cmvDelta>2?'dn':cmvDelta>0?'wn':'up');
+
+  document.getElementById('kv-imp').textContent = (impacto>=0?'+ ':'')+'R$'+impacto.toFixed(0)+'k';
+  document.getElementById('kd-imp').textContent = 'USD '+usd.toFixed(2)+' vs. base '+usdBase.toFixed(2);
+  document.getElementById('kd-imp').className   = 'kpi-delta '+(impacto>0?'dn':'up');
+
+  const mgDelta = (mgReal - mgBase)*100;
+  document.getElementById('kv-mg').textContent = pct(mgReal*100);
+  document.getElementById('kd-mg').textContent = (mgDelta>=0?'▲ +':'▼ ')+Math.abs(mgDelta).toFixed(1)+'pp vs. orçado';
+  document.getElementById('kd-mg').className   = 'kpi-delta '+(mgDelta < -1?'dn':mgDelta < 0?'wn':'up');
+
+  if(beUSD && beUSD > 0){
+    document.getElementById('kv-be').textContent = 'R$ '+beUSD.toFixed(2);
+    document.getElementById('kd-be').textContent = beUSD < usd ? 'Câmbio já ultrapassou' : 'Folga R$'+(beUSD-usd).toFixed(2);
+    document.getElementById('kd-be').className   = 'kpi-delta '+(beUSD < usd?'dn':'wn');
+  }
+
+  // ALERT
+  const ab = document.getElementById('alert-box');
+  const ai = document.getElementById('alert-icon');
+  const am = document.getElementById('alert-msg');
+  ab.className = 'alert-banner';
+  if(mgReal >= mgAlvo){
+    ab.classList.add('green'); ai.textContent='✅';
+    am.textContent=`Margem atual ${pct(mgReal*100)} está acima da meta de ${pct(mgAlvo*100)}. Câmbio sob controle.`;
+  } else if(mgReal >= mgAlvo - 0.03){
+    ab.classList.add('yellow'); ai.textContent='⚠️';
+    am.textContent=`Margem atual ${pct(mgReal*100)} está próxima do limite (meta: ${pct(mgAlvo*100)}). Monitorar câmbio.`;
+  } else {
+    ab.classList.add('red'); ai.textContent='🚨';
+    am.textContent=`ALERTA: Margem ${pct(mgReal*100)} abaixo da meta de ${pct(mgAlvo*100)}. Impacto cambial de R$${impacto.toFixed(0)}k. Ação necessária.`;
+  }
+
+  // TABELA
+  const tbody = document.getElementById('tbl-body');
+  tbody.innerHTML = '';
+  let totOrc=0, totReal=0;
+  INSUMOS.forEach(ins=>{
+    const orcado  = cmvBase  * (ins.pct/100);
+    const realiz  = ins.usd ? orcado * cambioRatio : orcado;
+    const desvio  = realiz - orcado;
+    const desvPct = (desvio/orcado*100);
+    totOrc  += orcado;
+    totReal += realiz;
+    const cl = desvio > 1 ? 'dn' : desvio < -1 ? 'up' : 'wn';
+    tbody.innerHTML += `<tr>
+      <td>${ins.nome}</td>
+      <td style="font-size:10px;color:var(--color-text-secondary)">${ins.forn}</td>
+      <td>${ins.pct}%</td>
+      <td>${orcado.toFixed(1)}</td>
+      <td>${realiz.toFixed(1)}</td>
+      <td class="${cl}">${desvio>=0?'+':''}${desvio.toFixed(1)}</td>
+      <td class="${cl}">${desvio>=0?'+':''}${desvPct.toFixed(1)}%</td>
+    </tr>`;
+  });
+  const totDev = totReal - totOrc;
+  tbody.innerHTML += `<tr class="total">
+    <td>TOTAL CMV</td><td>—</td><td>100%</td>
+    <td>${totOrc.toFixed(1)}</td><td>${totReal.toFixed(1)}</td>
+    <td>${totDev>=0?'+':''}${totDev.toFixed(1)}</td>
+    <td>${totDev>=0?'+':''}${(totDev/totOrc*100).toFixed(1)}%</td>
+  </tr>`;
+
+  // SENSIBILIDADE
+  const usdRange = [4.0,4.5,5.0,5.2,5.5,5.8,6.0,6.5,7.0,7.5];
+  const mgCurve  = usdRange.map(u=>{
+    const r = u/usdBase;
+    const c = cmvBase*(1-pctUSD) + cmvBase*pctUSD*r;
+    return ((rec-c)/rec*100);
+  });
+  const mgTargetLine = usdRange.map(()=>mgAlvo*100);
+  if(sensChart) sensChart.destroy();
+  sensChart = new Chart(document.getElementById('sensChart'),{
+    type:'line',
+    data:{labels:usdRange.map(u=>'R$'+u.toFixed(2)),datasets:[
+      {label:'Margem bruta',data:mgCurve,borderColor:'#003f8a',borderWidth:2,pointRadius:3,pointBackgroundColor:usdRange.map(u=>u===usd?'#dc2626':'#003f8a'),tension:.3,fill:true,backgroundColor:'rgba(0,63,138,0.08)'},
+      {label:'Meta margem',data:mgTargetLine,borderColor:'#16a34a',borderWidth:1,borderDash:[5,4],pointRadius:0,tension:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:8,boxHeight:8,padding:10,color:TICK,font:{size:9}}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw.toFixed(1)+'%'}}},
+      scales:{x:{grid:{display:false},ticks:{color:TICK,font:{size:8}}},
+        y:{grid:{color:GRID},ticks:{color:TICK,callback:v=>v.toFixed(0)+'%'}}}}
+  });
+
+  // COMPOSIÇÃO
+  const labels = INSUMOS.map(i=>i.nome.split(' ')[0]);
+  const orcVals = INSUMOS.map(i=>cmvBase*(i.pct/100));
+  const realVals= INSUMOS.map(i=>i.usd ? cmvBase*(i.pct/100)*cambioRatio : cmvBase*(i.pct/100));
+  if(compChart) compChart.destroy();
+  compChart = new Chart(document.getElementById('compChart'),{
+    type:'bar',
+    data:{labels,datasets:[
+      {label:'Orçado', data:orcVals, backgroundColor:BLU, borderRadius:3, barPercentage:.4},
+      {label:'Realizado',data:realVals, backgroundColor:CYA, borderRadius:3, barPercentage:.4}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' R$'+c.raw.toFixed(1)+'k'}}},
+      scales:{x:{grid:{display:false},ticks:{color:TICK,font:{size:9}}},
+        y:{grid:{color:GRID},ticks:{color:TICK,callback:v=>'R$'+v.toFixed(0)+'k'}}}}
+  });
+
+  // CENÁRIOS
+  const cenas = ['Pessimista\nR$7,50','Adverso\nR$6,80','Base\nR$'+usdBase.toFixed(2),'Conserv.\nR$5,50','Otimista\nR$4,80'];
+  const cUSD  = [7.50,6.80,usdBase,5.50,4.80];
+  const cMg   = cUSD.map(u=>{ const r=u/usdBase; const c=cmvBase*(1-pctUSD)+cmvBase*pctUSD*r; return ((rec-c)/rec*100); });
+  const cColors = cMg.map(m=>m < mgAlvo*100 ? RED : m < mgAlvo*100+2 ? AMB : GRN);
+  if(scenChart) scenChart.destroy();
+  scenChart = new Chart(document.getElementById('scenChart'),{
+    type:'bar',
+    data:{labels:cenas,datasets:[
+      {label:'Margem bruta',data:cMg,backgroundColor:cColors,borderRadius:4,barPercentage:.55},
+      {label:'Meta',data:cenas.map(()=>mgAlvo*100),type:'line',borderColor:'#003f8a',borderWidth:1.5,borderDash:[4,3],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:8,boxHeight:8,padding:10,color:TICK,font:{size:9}}},
+        tooltip:{callbacks:{label:c=>c.dataset.type==='line'?' Meta: '+c.raw.toFixed(1)+'%':' Margem: '+c.raw.toFixed(1)+'%'}}},
+      scales:{x:{grid:{display:false},ticks:{color:TICK,font:{size:9}}},
+        y:{grid:{color:GRID},ticks:{color:TICK,callback:v=>v.toFixed(0)+'%'},min:0}}}
+  });
+
+  // RECOMENDAÇÕES
+  const recs = [];
+  if(impacto > rec*0.02) recs.push({icon:'🔐',title:'Hedge cambial urgente',txt:'Impacto >2% da receita. Contratar NDF ou opções de câmbio para os próximos 3–6 meses com o banco.',cor:'#fee2e2',bord:'#dc2626'});
+  if(cambioRatio > 1.05) recs.push({icon:'📦',title:'Estocar insumos USD',txt:'Câmbio '+pct((cambioRatio-1)*100)+' acima do base. Negociar antecipação de compra com Dow, Olin e Unipar.',cor:'#fef3c7',bord:'#d97706'});
+  if(mgReal < mgAlvo) recs.push({icon:'💰',title:'Revisar preços de venda',txt:'Margem atual '+pct(mgReal*100)+' abaixo da meta. Avaliar reajuste de preços ou surcharge cambial para clientes.',cor:'#fee2e2',bord:'#dc2626'});
+  if(mgReal >= mgAlvo) recs.push({icon:'✅',title:'Margem dentro da meta',txt:'Cenário controlado. Manter monitoramento semanal do câmbio e revisão mensal do CMV.',cor:'#dcfce7',bord:'#16a34a'});
+  recs.push({icon:'📊',title:'Forecast rolling mensal',txt:'Atualizar projeção de CMV com câmbio do dia 15 de cada mês para reforecast confiável.',cor:'#dbeafe',bord:'#1565c0'});
+  recs.push({icon:'🔔',title:'Alerta automático',txt:`Configurar gatilho: se USD > R$${(usdBase*1.05).toFixed(2)} (5% acima do base), disparar análise de impacto.`,cor:'#ede9fe',bord:'#7c3aed'});
+
+  const rg = document.getElementById('rec-grid');
+  rg.innerHTML='';
+  recs.slice(0,6).forEach(r=>{
+    rg.innerHTML+=`<div class="rec" style="background:${r.cor};border-color:${r.bord}"><strong>${r.icon} ${r.title}</strong><br>${r.txt}</div>`;
+  });
+}
+
+calc();
+</script>
